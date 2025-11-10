@@ -1,0 +1,286 @@
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100vh;   /*  */
+    overflow: hidden;  /*  */
+    background-color: black;
+    font-family: "Stack Sans Notch", sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+header {
+    width: 100%;
+    color: white;
+    padding: 10px 20px;
+    flex-shrink: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav img {
+    width: 4em;
+    transition: transform 0.2s ease;
+}
+
+nav img:hover {
+    transform: scale(1.04);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 100px;
+    margin-right: 150px;
+}
+
+a {
+    font-size: 1.5em;
+    text-decoration: none;
+    color: rgb(13, 207, 36);
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: rgb(224, 250, 139);
+    transform: scale(1.1);
+}
+
+a:active {
+    color: rgb(249, 51, 203);
+}
+
+/* ================================
+   MAIN (contenu central)
+================================ */
+
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: calc(100vh - 120px); /* ajuste si ton header/footer changent de taille */
+   overflow: hidden;
+}
+
+
+/* Conteneur global gauche + droite */
+.contenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-wrap: nowrap; /* garder sur une seule ligne */
+}
+
+/* ------------------------
+   Partie gauche (texte)
+------------------------ */
+.texte-gauche {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -15%;
+    margin-left: -5%;
+}
+
+.texte-gauche h1 {
+    font-size: 3em; /* taille normale sur grand écran */
+    color: white;
+    text-align: left;
+}
+
+/* ------------------------
+   Partie droite (image)
+------------------------ */
+.bloc-image {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+   margin-left: -60%;
+   
+   
+}
+
+.bloc-image img {
+    max-width: 600px; /* limite la largeur */
+    max-height: 90%;  /* limite la hauteur */
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Texte sur l’image */
+
+.texte-sur-image {
+    position: relative;
+    margin-left: -30%;
+    bottom: 10%;
+    left: 10%;
+    font-size: 1.5em;
+    color: rgb(160, 236, 255);
+    max-width: 90%;
+    text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+    background-color: black;
+    width: 100%;
+    height: 60px;
+    color: white;
+    text-align: center;
+    line-height: 60px;
+    flex-shrink: 0;
+}
+
+/* ================================
+   MEDIA QUERIES - RESPONSIVE
+================================ */
+
+/* ===========================
+   TABLETTES (max 1200px)
+=========================== */
+@media (max-width: 1200px) {
+    html, body {
+        overflow: auto;  /* permet le scroll si le contenu dépasse */
+        height: auto;
+    }   
+
+    main {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+        overflow: visible;
+        padding: 40px 20px 80px; /* espace en bas pour le footer */
+    }
+
+    .contenu {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+    }
+
+    .texte-gauche {
+        margin: 0;
+        text-align: center;
+    }
+
+    .texte-gauche h1 {
+        font-size: 2.5em;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .bloc-image {
+        margin: 20px auto 0;
+        text-align: center;
+    }
+
+    .bloc-image img {
+        max-width: 80%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .texte-sur-image {
+        font-size: 1.3em;
+        text-align: center;
+        margin: 15px auto 0;
+        position: static; /* sort du positionnement sur l'image */
+        color: rgb(160, 236, 255);
+        text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+}
+
+/* ===========================
+   MOBILE (max 800px)
+=========================== */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 10px 60px;
+        height: auto;
+    }
+
+    .contenu {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+    }
+
+    .texte-gauche {
+        margin: 0;
+        text-align: center;
+    }
+
+    .texte-gauche h1 {
+        font-size: 2em;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .bloc-image {
+        margin: 10px auto 0;
+        text-align: center;
+    }
+
+    .bloc-image img {
+        max-width: 90%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .texte-sur-image {
+        font-size: 1em;
+        text-align: center;
+        margin: 10px auto 0;
+        position: static; /* pour éviter le texte caché */
+        color: rgb(160, 236, 255);
+        text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+
+    footer {
+        font-size: 0.9em;
+        line-height: normal;
+        padding: 10px 0;
+    }
+}
+
+
+
+
