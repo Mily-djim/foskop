@@ -15,12 +15,18 @@
     <header>
         <nav>
             <img src="images/foskopLogo.png" alt="logo foskop">
+                        <div class="burger">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                         </div>
             <ul>
                 <li> <a href="apropos.html">A propos</a></li>
                 <li> <a href="portfolio.html">Portfolio</a></li>
                 <li> <a href="services.html">Services</a></li>
                 <li> <a href="contact.html">Contact</a></li>
             </ul>
+
         </nav>    
     </header>    
     <!-- ----------------------------Main ----------------------------------------------->
@@ -47,6 +53,17 @@
     <a target="_blank" href="https://twitter.com/"><img src="images/twitter.png" alt="logo twitter"></a>
     <a target="_blank" href="https://linkedin.com/"><img src="images/twitter.png" alt="logo linkedin"></a>
     </footer>
+
+    <script>
+  const burger = document.querySelector('.burger');
+  const navList = document.querySelector('nav ul');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    navList.classList.toggle('active');
+  });
+</script>
+
 </body>
 
 </html>

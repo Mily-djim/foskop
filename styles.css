@@ -222,7 +222,6 @@ footer {
         text-shadow: 0 0 8px rgba(0,0,0,0.5);
     }
 }
-
 /* ===========================
    MOBILE (max 800px)
 =========================== */
@@ -280,6 +279,75 @@ footer {
         padding: 10px 0;
     }
 }
+/* ==============================
+   MENU RESPONSIVE
+============================== */
+
+/* --- Espacement réduit sur écran moyen --- */
+@media (max-width: 1200px) {
+    nav ul {
+        gap: 40px;
+        margin-right: 50px;
+    }
+}
+
+/* --- Apparence du bouton burger --- */
+.burger {
+    display: none; /* masqué par défaut */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: rgb(13, 207, 36);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* --- Apparition du burger sur mobile --- */
+@media (max-width: 800px) {
+    nav ul {
+        display: none; /* caché par défaut */
+        position: absolute;
+        top: 60px; /* sous le header */
+        right: 20px;
+        background: black;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        border: 1px solid rgb(13, 207, 36);
+        border-radius: 10px;
+          z-index: 1000;
+    }
+
+    nav ul.active {
+        display: flex; /* affiché quand on clique */
+    }
+
+    .burger {
+        display: flex;
+    }
+}
+
+/* --- Animation du burger quand on clique --- */
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+}
+
 
 
 
